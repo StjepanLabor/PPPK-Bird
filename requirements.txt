@@ -1,0 +1,9 @@
+requests
+pymongo
+minio
+kafka-python
+pandas
+pyyaml
+thefuzz
+snakemake
+matplotlib

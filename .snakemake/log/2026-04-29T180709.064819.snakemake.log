@@ -1,0 +1,91 @@
+Assuming unrestricted shared filesystem usage.
+host: DESKTOP-9JEBCEH
+Building DAG of jobs...
+Provided cores: 1 (use --cores to define parallelism)
+Rules claiming more threads will be scaled down.
+Job stats:
+job                   count
+------------------  -------
+fetch_species             1
+kafka_observations        1
+upload_audio              1
+classify_audio            1
+generate_report           1
+all                       1
+total                     6
+
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Apr 29 18:07:09 2026]
+localrule fetch_species:
+    output: .done_species
+    jobid: 4
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+Touching output file .done_species.
+[Wed Apr 29 18:07:14 2026]
+Finished jobid: 4 (Rule: fetch_species)
+1 of 6 steps (17%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Apr 29 18:07:14 2026]
+localrule upload_audio:
+    input: .done_species
+    output: .done_upload
+    jobid: 3
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+Select jobs to execute...
+Touching output file .done_upload.
+[Wed Apr 29 18:07:15 2026]
+Finished jobid: 3 (Rule: upload_audio)
+2 of 6 steps (33%) done
+Execute 1 jobs...
+[Wed Apr 29 18:07:15 2026]
+localrule kafka_observations:
+    input: .done_species
+    output: .done_kafka
+    jobid: 5
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+Select jobs to execute...
+Touching output file .done_kafka.
+[Wed Apr 29 18:07:26 2026]
+Finished jobid: 5 (Rule: kafka_observations)
+3 of 6 steps (50%) done
+Execute 1 jobs...
+[Wed Apr 29 18:07:26 2026]
+localrule classify_audio:
+    input: .done_upload
+    output: .done_classify
+    jobid: 2
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+Touching output file .done_classify.
+[Wed Apr 29 18:07:30 2026]
+Finished jobid: 2 (Rule: classify_audio)
+4 of 6 steps (67%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Apr 29 18:07:30 2026]
+localrule generate_report:
+    input: .done_classify, .done_kafka
+    output: report.csv
+    jobid: 1
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+[Wed Apr 29 18:07:32 2026]
+Finished jobid: 1 (Rule: generate_report)
+5 of 6 steps (83%) done
+Select jobs to execute...
+Execute 1 jobs...
+[Wed Apr 29 18:07:32 2026]
+localrule all:
+    input: report.csv
+    jobid: 0
+    reason: Forced execution
+    resources: tmpdir=C:\Users\Lenovo\AppData\Local\Temp
+[Wed Apr 29 18:07:32 2026]
+Finished jobid: 0 (Rule: all)
+6 of 6 steps (100%) done
+Complete log(s): C:\Users\Lenovo\Desktop\BirdProject-master\BirdProject-master\.snakemake\log\2026-04-29T180709.064819.snakemake.log

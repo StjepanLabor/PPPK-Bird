@@ -1,0 +1,27 @@
+mongodb:
+  uri: "mongodb://admin:admin123@localhost:27017"
+  database: "birdproject"
+  collections:
+    species: "species"
+    observations: "observations"
+    classifications: "classifications"
+    audio_files: "audio_files"
+
+minio:
+  endpoint: "localhost:9000"
+  access_key: "minioadmin"
+  secret_key: "minioadmin123"
+  secure: false
+  buckets:
+    audio: "audio-files"
+    logs: "classification-logs"
+
+kafka:
+  bootstrap_servers: "localhost:9092"
+  topic: "bird-observations"
+  group_id: "bird-consumer-group"
+
+api:
+  base_url: "https://aves.regoch.net"
+  species_endpoint: "/api/species"
+  classify_endpoint: "/api/classify"
